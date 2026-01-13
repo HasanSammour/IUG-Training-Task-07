@@ -367,12 +367,20 @@
         <!-- Action Buttons -->
         <div class="text-center mb-5 fade-in">
             @auth
-                <a href="{{ route('products.index') }}" class="btn btn-primary btn-lg float-animation me-3">
-                    <i class="fas fa-boxes me-2"></i> View My Products
-                </a>
-                <a href="{{ route('products.create') }}" class="btn btn-warning btn-lg rotate-on-hover">
-                    <i class="fas fa-plus-circle me-2"></i> Add New Product
-                </a>
+                @if(!auth()->user()->isAdmin())
+                    <a href="{{ route('products.index') }}" class="btn btn-primary btn-lg float-animation me-3">
+                        <i class="fas fa-boxes me-2"></i> View My Products
+                    </a>
+                @else 
+                    <a href="{{ route('products.index') }}" class="btn btn-primary btn-lg float-animation me-3">
+                        <i class="fas fa-boxes me-2"></i> View All Products In The System
+                    </a>
+                @endif 
+                @if(!auth()->user()->isAdmin())
+                    <a href="{{ route('products.create') }}" class="btn btn-warning btn-lg rotate-on-hover">
+                        <i class="fas fa-plus-circle me-2"></i> Add New Product
+                    </a>
+                @endif
                 <a href="{{ route('logout') }}" 
                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
                    class="btn btn-outline-danger btn-lg ms-3">

@@ -13,22 +13,25 @@
         <div class="card-header bg-gradient-primary text-white">
             <div class="row align-items-center">
                 <div class="col-md-8">
-                    <h3 class="mb-1">
-                        <i class="fas fa-user-circle me-2"></i>Welcome, {{ Auth::user()->name }}!
+                    <h3 class="mb-1 text-dark">
+                        <i class="fas fa-user-circle me-2"></i>
+                        Welcome, {{ Auth::user()->name }}!
+                        @if(Auth::user()->isAdmin())
+                            <span class="badge bg-danger ms-2">Administrator</span>
+                        @endif
                     </h3>
-                    <p class="mb-0 opacity-75">
-                        <i class="fas fa-calendar me-1"></i>Member since {{ Auth::user()->created_at->format('F d, Y') }}
+                    <p class="mb-0 opacity-75 text-secondary">
+                        <i class="fas fa-calendar me-1 text-primary"></i>Member since {{ Auth::user()->created_at->format('F d, Y') }}
                         • <i class="fas fa-envelope ms-2 me-1"></i>{{ Auth::user()->email }}
+                        @if(Auth::user()->isAdmin())
+                            • <i class="fas fa-crown ms-2 me-1 text-warning"></i>System Administrator
+                        @endif
                     </p>
-                </div>
-                <div class="col-md-4 text-md-end">
-                    <div class="badge bg-light text-primary fs-6 p-2">
-                        <i class="fas fa-database me-1"></i>Product Management System
-                    </div>
                 </div>
             </div>
         </div>
     </div>
+
 
     <!-- Quick Actions -->
     <div class="row mb-4">
@@ -38,23 +41,42 @@
                     <div class="display-4 text-primary mb-3">
                         <i class="fas fa-boxes"></i>
                     </div>
-                    <h4>My Products</h4>
-                    <p class="text-muted mb-0">View and manage all your products</p>
+                    @if(!Auth::user()->isAdmin())
+                        <h4>My Products</h4>
+                        <p class="text-muted mb-0">View and manage all your products</p>
+                    @else
+                        <h4>All Products</h4>
+                        <p class="text-muted mb-0">View and manage all products in the system</p>
+                    @endif
                 </div>
             </a>
         </div>
         
-        <div class="col-md-4 mb-3">
-            <a href="{{ route('products.create') }}" class="card text-decoration-none h-100 border-success hover-lift">
-                <div class="card-body text-center py-4">
-                    <div class="display-4 text-success mb-3">
-                        <i class="fas fa-plus-circle"></i>
+        @if(!Auth::user()->isAdmin())
+            <div class="col-md-4 mb-3">
+                <a href="{{ route('products.create') }}" class="card text-decoration-none h-100 border-success hover-lift">
+                    <div class="card-body text-center py-4">
+                        <div class="display-4 text-success mb-3">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <h4>Add Product</h4>
+                        <p class="text-muted mb-0">Create new product with suppliers</p>
                     </div>
-                    <h4>Add Product</h4>
-                    <p class="text-muted mb-0">Create new product with suppliers</p>
+                </a>
+            </div>
+        @else
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 border-secondary opacity-75">
+                    <div class="card-body text-center py-4">
+                        <div class="display-4 text-secondary mb-3">
+                            <i class="fas fa-ban"></i>
+                        </div>
+                        <h4 class="text-secondary">Add Product</h4>
+                        <p class="text-muted mb-2"><small>Administrators cannot create products</small></p>
+                    </div>
                 </div>
-            </a>
-        </div>
+            </div>
+        @endif
         
         <div class="col-md-4 mb-3">
             <a href="{{ route('profile.edit') }}" class="card text-decoration-none h-100 border-info hover-lift">
@@ -120,7 +142,7 @@
         </div>
     </div>
 
-    <!-- RECENT PRODUCTS - FULL WIDTH -->
+    <!-- RECENT PRODUCTS  -->
     <div class="row mb-4">
         <div class="col-12">
             <div class="card h-100">
@@ -138,6 +160,9 @@
                             <table class="table table-hover">
                                 <thead>
                                     <tr>
+                                        @if(auth()->user()->isAdmin())
+                                            <th>Owner</th>
+                                        @endif
                                         <th>Product</th>
                                         <th>Category</th>
                                         <th>Price</th>
@@ -153,6 +178,15 @@
                                         $suppliersCount = $product->suppliers_count ?? $product->suppliers->count();
                                     @endphp
                                     <tr>
+                                        {{-- Show owner for admin --}}
+                                        @if(auth()->user()->isAdmin())
+                                        <td>
+                                            <span class="badge bg-info">
+                                                <i class="fas fa-user me-1"></i>{{ $product->user->name }}
+                                            </span>
+                                        </td>
+                                        @endif
+
                                         <td>
                                             <div class="d-flex align-items-center">
                                                 <i class="fas fa-box text-primary me-2"></i>
@@ -215,14 +249,17 @@
         </div>
     </div>
 
-    <!-- INDEPENDENT CARDS - NO ROW FORCE */
     <!-- Category Distribution Card -->
     <div class="mb-4">
         <div class="card">
             <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
                 <div class="d-flex align-items-center">
                     <h5 class="mb-0">
-                        <i class="fas fa-chart-pie me-2"></i>Category Distribution
+                        @if(!Auth::user()->isAdmin())
+                            <i class="fas fa-chart-pie me-2"></i>Category Distribution
+                        @else
+                            <i class="fas fa-chart-pie me-2"></i>Category Distribution Around The System 
+                        @endif
                         <span class="badge bg-light text-dark ms-2">{{ $stats['categories_count'] }}</span>
                     </h5>
                     <small class="ms-2 opacity-75">(Click to expand)</small>
@@ -319,7 +356,11 @@
             <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
                 <div class="d-flex align-items-center">
                     <h5 class="mb-0">
-                        <i class="fas fa-truck me-2"></i>My Suppliers
+                        @if(!Auth::user()->isAdmin())
+                            <i class="fas fa-truck me-2"></i>My Suppliers
+                        @else
+                            <i class="fas fa-truck me-2"></i>All Suppliers Around The System
+                        @endif
                         <span class="badge bg-warning ms-2">{{ $userSuppliers->count() }}</span>
                     </h5>
                     <small class="ms-2 opacity-75">(Click to expand)</small>
@@ -351,11 +392,13 @@
                                     <div class="d-flex justify-content-between align-items-center mb-1">
                                         <h6 class="mb-0">{{ $supplier->name }}</h6>
                                         <div>
-                                            <span class="badge bg-primary me-1" 
-                                                  data-bs-toggle="tooltip" 
-                                                  title="Your product links with this supplier">
-                                                {{ $supplier->my_products_count }}
-                                            </span>
+                                            @if(!Auth::user()->isAdmin())
+                                                <span class="badge bg-primary me-1" 
+                                                      data-bs-toggle="tooltip" 
+                                                      title="Your product links with this supplier">
+                                                    {{ $supplier->my_products_count }}
+                                                </span>
+                                            @endif
                                             <span class="badge bg-secondary" 
                                                   data-bs-toggle="tooltip" 
                                                   title="Total product links in system with this supplier">
@@ -375,7 +418,7 @@
                             </div>
                             @endforeach
 
-                            <!-- Summary - CLEAR AND ACCURATE -->
+                            <!-- Summary -->
                             <div class="mt-4 pt-3 border-top">
                                 <div class="row text-center">
                                     <div class="col-4">
@@ -384,18 +427,34 @@
                                             {{ $stats['total_products'] }}
                                         </div>
                                         <small class="text-muted">
-                                            <i class="fas fa-box me-1"></i>My Products
+                                            @if(!Auth::user()->isAdmin())
+                                                <i class="fas fa-box me-1"></i>My Products
+                                            @else
+                                                <i class="fas fa-box me-1"></i>Products In The System
+                                            @endif
                                         </small>
                                     </div>
-                                    <div class="col-4">
-                                        <div class="text-primary fs-4" data-bs-toggle="tooltip" 
-                                             title="Your product connections to suppliers">
-                                            {{ $userSuppliers->sum('my_products_count') }}
+                                    @if(!Auth::user()->isAdmin())
+                                        <div class="col-4">
+                                            <div class="text-primary fs-4" data-bs-toggle="tooltip" 
+                                                 title="Your product connections to suppliers">
+                                                {{ $userSuppliers->sum('my_products_count') }}
+                                            </div>
+                                            <small class="text-muted">
+                                                <i class="fas fa-link me-1"></i>My Links
+                                            </small>
                                         </div>
-                                        <small class="text-muted">
-                                            <i class="fas fa-link me-1"></i>My Links
-                                        </small>
-                                    </div>
+                                    @else 
+                                        <div class="col-4">
+                                            <div class="text-primary fs-4" data-bs-toggle="tooltip" 
+                                                 title="Your product connections to suppliers">
+                                                 0
+                                            </div>
+                                            <small class="text-error">
+                                                <i class="fas fa-link me-1"></i>Admin Have No Links
+                                            </small>
+                                        </div>
+                                    @endif
                                     <div class="col-4">
                                         <div class="text-secondary fs-4" data-bs-toggle="tooltip" 
                                              title="All product-supplier connections in system">
@@ -428,7 +487,11 @@
     <div class="card border-warning mb-4">
         <div class="card-header bg-warning text-dark">
             <h5 class="mb-0">
-                <i class="fas fa-crown me-2"></i>Most Expensive Product
+                @if(!Auth::user()->isAdmin())
+                    <i class="fas fa-crown me-2"></i>Most Expensive Product
+                @else 
+                    <i class="fas fa-crown me-2"></i>Most Expensive Product In The System
+                @endif
             </h5>
         </div>
         <div class="card-body">
@@ -447,6 +510,12 @@
                         <span class="badge bg-warning text-dark ms-2 fs-6">
                             <i class="fas fa-truck me-1"></i>{{ $mostExpensive->suppliers->count() }} suppliers
                         </span>
+                        {{-- Show owner for admin --}}
+                        @if(auth()->user()->isAdmin())                
+                            <span class="badge bg-secondary ms-2 fs-6">
+                                <i class="fas fa-user me-1"></i>{{ $product->user->name }}
+                            </span>
+                        @endif          
                     </div>
                     @if($mostExpensive->description)
                         <p class="text-muted">{{ Str::limit($mostExpensive->description, 150) }}</p>

@@ -22,7 +22,7 @@ class ProductPolicy
      */
     public function view(User $user, Product $product): bool
     {
-        return $user->id === $product->user_id;
+        return $user->isAdmin() || $user->id === $product->user_id; // Normal User and Admin can view product
     }
 
     /**
@@ -30,24 +30,24 @@ class ProductPolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        return !$user->isAdmin(); // Admin can't create products
     }
 
+    // ! From Task 07 : Add polices for update and delete methods
     /**
      * Determine whether the user can update the model.
      */
     public function update(User $user, Product $product): bool
     {
-        return $user->id === $product->user_id;
+        return $user->id === $product->user_id; // Admin can't edit
     }
 
-    // ! From Task 07 : Add polices for update and delete methods
     /**
      * Determine whether the user can delete the model.
      */
     public function delete(User $user, Product $product): bool
     {
-        return $user->id === $product->user_id;
+        return $user->isAdmin() || $user->id === $product->user_id;     // Admin OR owner can delete
     }
 
     /**

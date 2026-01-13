@@ -36,16 +36,24 @@
                     
                     <!-- Products (Only for authenticated users) -->
                     @auth
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('products.index') }}">
-                            <i class="fas fa-boxes me-1"></i>My Products
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('products.create') }}">
-                            <i class="fas fa-plus me-1"></i>Add Product
-                        </a>
-                    </li>
+                        <li class="nav-item">
+                            @if(!auth()->user()->isAdmin())
+                                <a class="nav-link" href="{{ route('products.index') }}">
+                                    <i class="fas fa-boxes me-1"></i>My Products
+                                </a>
+                            @else
+                                <a class="nav-link" href="{{ route('products.index') }}">
+                                    <i class="fas fa-boxes me-1"></i>All Products
+                                </a>
+                            @endif
+                        </li>
+                        @if(!auth()->user()->isAdmin())
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('products.create') }}">
+                                    <i class="fas fa-plus me-1"></i>Add Product
+                                </a>
+                            </li>
+                        @endif  
                     @endauth
                     
                    <!-- Deprecated Feature Link -->
@@ -73,17 +81,28 @@
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" 
                                data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="fas fa-user-circle me-1"></i>{{ Auth::user()->name }}
+                                <i class="fas fa-user-circle me-1"></i>
+                                {{ Auth::user()->name }}
+                                @if(Auth::user()->isAdmin())
+                                    <span class="badge bg-danger ms-1">Admin</span>
+                                @endif
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end">
                                 <li>
                                     <a class="dropdown-item" href="{{ route('dashboard') }}">
-                                        <i class="fas fa-user me-2"></i>Dashboard
+                                        <i class="fas fa-tachometer-alt me-2"></i>Dashboard
                                     </a>
                                 </li>
+                                @if(!Auth::user()->isAdmin())
+                                    <li>
+                                        <a class="dropdown-item" href="{{ route('products.index') }}">
+                                            <i class="fas fa-boxes me-2"></i>My Products
+                                        </a>
+                                    </li>
+                                @endif
                                 <li>
                                     <a class="dropdown-item" href="{{ route('profile.edit') }}">
-                                        <i class="fas fa-user me-2"></i>Profile
+                                        <i class="fas fa-user-edit me-2"></i>Profile
                                     </a>
                                 </li>
                                 <li><hr class="dropdown-divider"></li>

@@ -50,4 +50,10 @@ class User extends Authenticatable
     public function products() {
         return $this->hasMany(Product::class);
     }
+
+    // ! Bonus Task 07 
+    public function isAdmin()
+    {
+        return $this->role === 'admin';
+    }
 }

@@ -485,17 +485,19 @@
             </div>
             <div class="card-body">
                 <div class="d-grid gap-3">
-                    <!-- Edit Button -->
-                    <a href="{{ route('products.edit', $product) }}" 
-                       class="btn btn-warning btn-lg py-3">
-                        <div class="d-flex align-items-center justify-content-center">
-                            <i class="fas fa-edit fa-2x me-3"></i>
-                            <div class="text-start">
-                                <h5 class="mb-1">Edit Product</h5>
-                                <small class="opacity-75">Update product details</small>
+                    @if(!auth()->user()->isAdmin())
+                        <!-- Edit Button -->
+                        <a href="{{ route('products.edit', $product) }}" 
+                           class="btn btn-warning btn-lg py-3">
+                            <div class="d-flex align-items-center justify-content-center">
+                                <i class="fas fa-edit fa-2x me-3"></i>
+                                <div class="text-start">
+                                    <h5 class="mb-1">Edit Product</h5>
+                                    <small class="opacity-75">Update product details</small>
+                                </div>
                             </div>
-                        </div>
-                    </a>
+                        </a>
+                    @endif
                     
                     <!-- Delete Button -->
                     <form action="{{ route('products.destroy', $product) }}" 
@@ -528,17 +530,19 @@
                         </div>
                     </a>
                     
-                    <!-- Add New Button -->
-                    <a href="{{ route('products.create') }}" 
-                       class="btn btn-primary btn-lg py-3">
-                        <div class="d-flex align-items-center justify-content-center">
-                            <i class="fas fa-plus-circle fa-2x me-3"></i>
-                            <div class="text-start">
-                                <h5 class="mb-1">Add New Product</h5>
-                                <small class="opacity-75">Create another product</small>
+                    @if(!auth()->user()->isAdmin())
+                        <!-- Add New Button -->
+                        <a href="{{ route('products.create') }}" 
+                           class="btn btn-primary btn-lg py-3">
+                            <div class="d-flex align-items-center justify-content-center">
+                                <i class="fas fa-plus-circle fa-2x me-3"></i>
+                                <div class="text-start">
+                                    <h5 class="mb-1">Add New Product</h5>
+                                    <small class="opacity-75">Create another product</small>
+                                </div>
                             </div>
-                        </div>
-                    </a>
+                        </a>
+                    @endif
                 </div>
             </div>
         </div>

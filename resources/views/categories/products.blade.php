@@ -64,9 +64,11 @@
                                         <a href="{{ route('dashboard') }}" class="btn btn-success">
                                             <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
                                         </a>
-                                        <a href="{{ route('products.create') }}" class="btn btn-warning">
-                                            <i class="fas fa-plus me-2"></i>Add New Product
-                                        </a>
+                                        @if(!auth()->user()->isAdmin())
+                                            <a href="{{ route('products.create') }}" class="btn btn-warning">
+                                                <i class="fas fa-plus me-2"></i>Add New Product
+                                            </a>
+                                        @endif
                                     </div>
                                 </div>
                             </div>

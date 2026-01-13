@@ -20,9 +20,11 @@
                 <i class="fas fa-boxes me-2"></i>Products Management
             </h2>
         </div>
-        <a href="{{ route('products.create') }}" class="btn btn-primary add_new">
-            <i class="fas fa-plus me-1"></i>Add New Product
-        </a>
+        @if(!auth()->user()->isAdmin())
+            <a href="{{ route('products.create') }}" class="btn btn-primary add_new">
+                <i class="fas fa-plus me-1"></i>Add New Product
+            </a>
+        @endif
     </div>
     
     <!-- Stats Cards -->
@@ -129,11 +131,14 @@
                         <thead class="table-dark">
                             <tr>
                                 <th width="5%">ID</th>
-                                <th width="25%">Name</th>
-                                <th width="15%">Price</th>
-                                <th width="15%">Category</th>
-                                <th width="25%">Suppliers</th>
-                                <th width="15%">Actions</th>
+                                <th width="20%">Name</th>
+                                @if(auth()->user()->isAdmin())
+                                    <th width="15%">Owner</th>
+                                @endif
+                                <th width="10%">Price</th>
+                                <th width="20%">Category</th>
+                                <th width="20%">Suppliers</th>
+                                <th width="10%">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -154,6 +159,14 @@
                                         </div>
                                     </div>
                                 </td>
+                                {{-- Show owner for admin --}}
+                                @if(auth()->user()->isAdmin())
+                                <td>
+                                    <span class="badge bg-info">
+                                        <i class="fas fa-user me-1"></i>{{ $product->user->name }}
+                                    </span>
+                                </td>
+                                @endif
                                 <td class="price-tag">
                                     <span class="badge bg-success fs-6">
                                         ${{ number_format($product->price, 2) }}
@@ -203,11 +216,14 @@
                                            title="View">
                                             <i class="fas fa-eye"></i>
                                         </a>
-                                        <a href="{{ route('products.edit', $product) }}" 
-                                           class="btn btn-sm btn-warning"
-                                           title="Edit">
-                                            <i class="fas fa-edit"></i>
-                                        </a>
+                                        {{-- Hide "Edit New" button for admin --}}
+                                        @if(!auth()->user()->isAdmin())
+                                            <a href="{{ route('products.edit', $product) }}" 
+                                                class="btn btn-sm btn-warning"
+                                                title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                        @endif
                                         <form action="{{ route('products.destroy', $product) }}" 
                                               method="POST" 
                                               class="d-inline delete-form"
@@ -293,10 +309,15 @@
                 <div class="text-center py-5">
                     <i class="fas fa-box-open fa-4x text-muted mb-4"></i>
                     <h4>No Products Found</h4>
-                    <p class="text-muted mb-4">Start by adding your first product</p>
-                    <a href="{{ route('products.create') }}" class="btn btn-primary pulse-animation">
-                        <i class="fas fa-plus me-2"></i>Add First Product
-                    </a>
+                    {{-- Hide "Edit New" button for admin --}}
+                    @if(!auth()->user()->isAdmin())
+                        <p class="text-muted mb-4">Start by adding your first product</p>
+                        <a href="{{ route('products.create') }}" class="btn btn-primary pulse-animation">
+                            <i class="fas fa-plus me-2"></i>Add First Product
+                        </a>
+                    @else
+                        <p class="text-muted mb-4">Wait for User To Add Their Products</p>
+                    @endif
                 </div>
             @endif
         </div>
@@ -361,9 +382,11 @@
                            class="btn btn-sm btn-outline-primary">
                             <i class="fas fa-fast-forward me-1"></i>Last Page
                         </a>
-                        <a href="{{ route('products.create') }}" class="btn btn-sm btn-success ms-auto">
-                            <i class="fas fa-plus-circle me-1"></i>Add New Product
-                        </a>
+                        @if(!auth()->user()->isAdmin())
+                            <a href="{{ route('products.create') }}" class="btn btn-sm btn-success ms-auto">
+                                <i class="fas fa-plus-circle me-1"></i>Add New Product
+                            </a>
+                        @endif
                     </div>
                 </div>
             </div>

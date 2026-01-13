@@ -20,12 +20,22 @@ class ProductController extends Controller
         // ! From Task 06 
         // * Bonus: Eager loading with suppliers and count
 
-        // ! From Task 07 : Add user to eager loading
-        $products = Product::with(['category', 'suppliers', 'user'])
-            ->where('user_id', operator: auth()->id()) // ! from Task 07: Send only auth user products
-            ->withCount('suppliers') // Bonus: Count suppliers per product
-            ->latest()
-            ->paginate(10);
+        // ! From Task 07 : Add user to eager loading // check for Admin so we load all products
+        // Admin: See ALL products with owner info
+        if (auth()->user()->isAdmin()) {
+            $products = Product::with(['category', 'suppliers', 'user']) // Load owner
+                              ->withCount('suppliers')
+                              ->latest()
+                              ->paginate(10);
+        } 
+        // Regular user: See only own products
+        else {
+            $products = Product::where('user_id', auth()->id())
+                              ->with(['category', 'suppliers', 'user'])
+                              ->withCount('suppliers')
+                              ->latest()
+                              ->paginate(10);
+        }
         return view('products.index', compact('products'));
     }
 
@@ -34,6 +44,10 @@ class ProductController extends Controller
      */
     public function create()
     {
+        // ! Task 07 Bonus: Prevent admin from accessing create form
+        if (auth()->user()->isAdmin()) {
+            abort(403, 'Admins cannot create products');
+        }
         // ! From Task 05 : Load all categories and suppliers
         $categories = Category::withCount('products')->orderBy('name')->paginate(5);
         $suppliers = Supplier::orderBy('name')->get();
@@ -89,7 +103,7 @@ class ProductController extends Controller
     public function edit(Product $product)
     {
         // ! From Task 07: Authorize edit action  
-        $this->authorize('update', $product);
+        $this->authorize('update', $product); // Will fail for admin
 
         // ! From Task 06: Load all categories and suppliers to use in edit form
         $categories = Category::orderBy('name')->get();
