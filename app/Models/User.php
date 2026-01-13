@@ -45,4 +45,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // ! From Task 07: relation one user has many products
+    public function products() {
+        return $this->hasMany(Product::class);
+    }
 }

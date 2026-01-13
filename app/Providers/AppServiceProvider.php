@@ -7,6 +7,10 @@ use App\Models\Category;
 
 class AppServiceProvider extends ServiceProvider
 {
+    // ! from task 07: Register Product Policy
+    protected $policies = [
+        Product::class => ProductPolicy::class,
+    ];
     /**
      * Register any application services.
      */

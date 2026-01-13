@@ -635,3 +635,115 @@ body.modal-open {
 .supplier-helper-text {
     font-size: 0.8rem;
 }
+
+/* ! From Task 07 */
+/* Task Cards Styling */
+.task-card {
+    transition: all 0.3s ease;
+    border-width: 2px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.task-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.task-number {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.task-icon {
+    width: 70px;
+    height: 70px;
+    background: rgba(0,0,0,0.05);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.auth-icon {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, rgba(220,53,69,0.1) 0%, rgba(220,53,69,0.2) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+/* Pulse animation for current task */
+@keyframes taskPulse {
+    0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+}
+
+.pulse-animation {
+    animation: taskPulse 2s infinite;
+}
+
+/* Dashboard Styles */
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.category-chart .progress {
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    border-radius: 5px;
+}
+
+/* FORCE DROPDOWNS ABOVE EVERYTHING - EMERGENCY FIX */
+.navbar .dropdown-menu {
+    z-index: 99999 !important;
+    position: absolute !important;
+}
+
+/* Ensure dropdown parent containers don't clip */
+.navbar .dropdown {
+    position: static !important;
+    z-index: 100000 !important;
+}
+
+/* Kill any conflicting z-index from Bootstrap */
+[class*="z-"] {
+    z-index: auto !important;
+}
+
+/* Specific override for auth pages */
+.auth-wrapper * {
+    z-index: auto !important;
+}
+
+.auth-card {
+    z-index: 1 !important;
+    position: relative !important;
+}
+
+/* Ensure nothing covers dropdowns */
+body > *:not(.navbar):not(.dropdown-menu) {
+    z-index: 1 !important;
+    position: relative !important;
+}

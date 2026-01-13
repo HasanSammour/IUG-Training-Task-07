@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Category;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -40,7 +41,8 @@ class ProductFactory extends Factory
             'name' => $this->faker->unique()->words(rand(2, 4), true), // "Wireless Mouse Pro"
             'price' => $this->faker->randomFloat(2, 5, 2000),
             'description' => $this->faker->paragraph(rand(1, 3)),
-            'category_id' => $category ? $category->id : null
+            'category_id' => $category ? $category->id : null,
+            'user_id' => User::factory()
         ];
     }
 

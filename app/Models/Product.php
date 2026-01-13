@@ -13,7 +13,8 @@ class Product extends Model
         'name', 
         'price', 
         'description',
-        'category_id' // ! new from Task 05
+        'category_id', 
+        'user_id' // ! new from Task 07
     ];
     protected $casts = [    
         'price' => 'decimal:2'
@@ -37,5 +38,13 @@ class Product extends Model
         return $this->belongsToMany(Supplier::class)
                     ->withPivot(['cost_price', 'lead_time_days'])
                     ->withTimestamps();
+    }
+
+    /**
+     * Get the category that owns the product.
+     */
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 }

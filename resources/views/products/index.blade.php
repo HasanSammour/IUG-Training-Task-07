@@ -63,18 +63,18 @@
                 </div>
             </div>
         </div>
-<div class="col-md-3 col-6 mb-3">
-    <div class="card text-center slide-in" style="animation-delay: 0.3s">
-        <div class="card-body">
-            <i class="fas fa-star text-warning fa-2x mb-2"></i>
-            <h3>{{ $products->max('suppliers_count') }}</h3>
-            <p class="text-muted mb-0">Most Suppliers</p>
-            <small class="text-warning">
-                Max per product
-            </small>
+        <div class="col-md-3 col-6 mb-3">
+            <div class="card text-center slide-in" style="animation-delay: 0.3s">
+                <div class="card-body">
+                    <i class="fas fa-star text-warning fa-2x mb-2"></i>
+                    <h3>{{ $products->max('suppliers_count')  > 0 ? $products->max('suppliers_count'): 0 }} </h3>
+                    <p class="text-muted mb-0">Most Suppliers</p>
+                    <small class="text-warning">
+                        Max per product
+                    </small>
+                </div>
+            </div>
         </div>
-    </div>
-</div>
     </div>
     
     <!-- Quick Actions -->
@@ -391,84 +391,6 @@
         // Pagination active state
         const currentPage = {{ $products->currentPage() }};
         console.log(`Current Page: ${currentPage}, Total Pages: {{ $products->lastPage() }}, Showing {{ $products->count() }} of {{ $products->total() }} products`);
-    });
-
-    document.addEventListener('DOMContentLoaded', function() {
-        // Only on products index page
-        if (window.location.pathname === '/products' || window.location.pathname.startsWith('/products?')) {
-            console.log('Fixing dropdown z-index on products page...');
-            
-            // 1. Push action cards to back (Total, Avg Price, Highest, Lowest cards)
-            const actionCards = document.querySelectorAll('.card.text-center.slide-in');
-            actionCards.forEach(card => {
-                card.style.zIndex = '5';
-                card.style.position = 'relative';
-            });
-            
-            // 2. Push quick actions container to back
-            const quickActions = document.querySelector('.card.fade-in .card-body.py-2');
-            if (quickActions) {
-                quickActions.parentElement.style.zIndex = '5';
-                quickActions.parentElement.style.position = 'relative';
-            }
-            
-            // 3. Push stats cards to back (Total Products, Avg Price, etc)
-            const statsCards = document.querySelectorAll('.card.text-center');
-            statsCards.forEach(card => {
-                card.style.zIndex = '5';
-                card.style.position = 'relative';
-            });
-            
-            // 4. Push main table container to back but keep it functional
-            const mainTableCard = document.querySelector('.card.fade-in');
-            if (mainTableCard) {
-                mainTableCard.style.zIndex = '10';
-                mainTableCard.style.position = 'relative';
-            }
-            
-            // 5. Push pagination container to back
-            const paginationContainer = document.querySelector('.pagination');
-            if (paginationContainer) {
-                paginationContainer.parentElement.style.zIndex = '5';
-                paginationContainer.parentElement.style.position = 'relative';
-            }
-            
-            // 6. Push summary alerts to back
-            const summaryAlerts = document.querySelectorAll('.alert.alert-info, .alert.alert-success');
-            summaryAlerts.forEach(alert => {
-                alert.style.zIndex = '5';
-                alert.style.position = 'relative';
-            });
-            
-            // 7. Push quick links card to back
-            const quickLinks = document.querySelector('.card.fade-in .card-body:last-child');
-            if (quickLinks && quickLinks.textContent.includes('Quick Navigation')) {
-                quickLinks.parentElement.style.zIndex = '5';
-                quickLinks.parentElement.style.position = 'relative';
-            }
-            
-            // 8. Bring dropdown to front (MOST IMPORTANT)
-            const dropdownMenu = document.querySelector('.dropdown-menu');
-            if (dropdownMenu) {
-                dropdownMenu.style.zIndex = '9999';
-                dropdownMenu.style.position = 'absolute';
-                dropdownMenu.style.boxShadow = '0 10px 30px rgba(0,0,0,0.3)';
-            }
-            
-            // 9. Ensure navbar is properly positioned
-            const navbar = document.querySelector('.navbar');
-            if (navbar) {
-                navbar.style.zIndex = '1000';
-                navbar.style.position = 'relative';
-            }
-            
-            // 10. Ensure "Add New Product" button stays clickable but behind dropdown
-            const addProductBtn = document.querySelector('a[href*="/products/create"]');
-            if (addProductBtn && addProductBtn.textContent.includes('Add')) {
-                addProductBtn.style.zIndex = '10';
-                addProductBtn.style.position = 'relative';
-            }
-        }
     });
 </script>
 @endpush
